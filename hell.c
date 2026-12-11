@@ -7,9 +7,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define STUDENT_SURNAME "Укажите фамилию"
-#define STUDENT_NAME "Укажите имя"
-#define STUDENT_GROUP "Укажите группу"
+#define STUDENT_SURNAME "Ukazhite familiyu"
+#define STUDENT_NAME "Ukazhite imya"
+#define STUDENT_GROUP "Ukazhite gruppu"
 #define MAX_PATH_LENGTH 4096
 
 typedef struct {
@@ -95,7 +95,7 @@ static int read_input(const char *prompt, char *buffer, size_t capacity)
     while ((ch = getchar()) != '\n' && ch != EOF) {
     }
     if (length == capacity - 1) {
-        fprintf(stderr, "Ввод слишком длинный.\n");
+        fprintf(stderr, "Vvod slishkom dlinnyy.\n");
         return 0;
     }
     return 1;
@@ -130,7 +130,7 @@ static int read_positive_size(const char *prompt, size_t *value)
 
     if (!read_input(prompt, input, sizeof input) || !parse_long(input, &parsed) ||
         parsed < 1) {
-        fprintf(stderr, "Некорректное значение: требуется целое число больше нуля.\n");
+        fprintf(stderr, "Nekorrektnoe znachenie: trebuetsya tseloe chislo bolshe nulya.\n");
         return 0;
     }
     *value = (size_t)parsed;
@@ -143,7 +143,7 @@ static int read_path(const char *prompt, char path[MAX_PATH_LENGTH])
         return 0;
     }
     if (path[0] == '\0') {
-        fprintf(stderr, "Имя файла не должно быть пустым.\n");
+        fprintf(stderr, "Imya fayla ne dolzhno byt pustym.\n");
         return 0;
     }
     return 1;
@@ -192,7 +192,7 @@ static void print_bar(unsigned char symbol, long double value,
 
 static void print_histogram_header(void)
 {
-    puts("Символ | относительно максимума (5% = *) | относительно суммы (2% = *)");
+    puts("Simvol | otnositelno maksimuma (5% = *) | otnositelno summy (2% = *)");
 }
 
 static int task1(void)
@@ -204,29 +204,29 @@ static int task1(void)
     double scale = 0.0;
     int status = 1;
 
-    if (!read_positive_size("Количество неизвестных: ", &n)) {
+    if (!read_positive_size("Kolichestvo neizvestnykh: ", &n)) {
         return 1;
     }
     if (n == SIZE_MAX ||
         n > (SIZE_MAX / sizeof *matrix) / (n + 1)) {
-        fprintf(stderr, "Слишком большая система.\n");
+        fprintf(stderr, "Slishkom bolshaya sistema.\n");
         return 1;
     }
 
     matrix = malloc(n * (n + 1) * sizeof *matrix);
     solution = malloc(n * sizeof *solution);
     if (matrix == NULL || solution == NULL) {
-        fprintf(stderr, "Не удалось выделить память для системы.\n");
+        fprintf(stderr, "Ne udalos vydelit pamyat dlya sistemy.\n");
         goto cleanup;
     }
 
-    puts("Введите коэффициенты каждой строки, затем свободный член:");
+    puts("Vvedite koeffitsienty kazhdoy stroki, zatem svobodnyy chlen:");
     for (size_t row = 0; row < n; ++row) {
         for (size_t col = 0; col <= n; ++col) {
             printf("a[%zu][%zu] = ", row + 1, col + 1);
             if (!read_input("", input, sizeof input) ||
                 !parse_double(input, &matrix[row * (n + 1) + col])) {
-                fprintf(stderr, "Некорректный коэффициент.\n");
+                fprintf(stderr, "Nekorrektnyy koeffitsient.\n");
                 goto cleanup;
             }
             double magnitude = fabs(matrix[row * (n + 1) + col]);
@@ -237,7 +237,7 @@ static int task1(void)
     }
 
     if (scale == 0.0) {
-        puts("Определитель матрицы коэффициентов равен нулю: решение невозможно.");
+        puts("Opredelitel matritsy koeffitsientov raven nulyu: reshenie nevozmozhno.");
         status = 0;
         goto cleanup;
     }
@@ -255,7 +255,7 @@ static int task1(void)
 
         double pivot = matrix[pivot_row * (n + 1) + col];
         if (fabs(pivot) <= DBL_EPSILON * scale * (double)n * 16.0) {
-            puts("Определитель матрицы коэффициентов равен нулю: решение невозможно.");
+            puts("Opredelitel matritsy koeffitsientov raven nulyu: reshenie nevozmozhno.");
             status = 0;
             goto cleanup;
         }
@@ -288,11 +288,11 @@ static int task1(void)
         solution[row] = rhs / matrix[row * (n + 1) + row];
     }
 
-    printf("Решение системы:\n");
+    printf("Reshenie sistemy:\n");
     for (size_t i = 0; i < n; ++i) {
         printf("x[%zu] = %.10g\n", i + 1, solution[i]);
     }
-    printf("Определитель: %.10g\n", determinant * determinant_sign);
+    printf("Opredelitel: %.10g\n", determinant * determinant_sign);
     status = 0;
 
 cleanup:
@@ -310,12 +310,12 @@ static int task2(void)
     size_t capacity = 0;
     int status = 1;
 
-    if (!read_path("Имя двоичного файла: ", path)) {
+    if (!read_path("Imya dvoichnogo fayla: ", path)) {
         return 1;
     }
     FILE *file = fopen(path, "rb");
     if (file == NULL) {
-        perror("Не удалось открыть двоичный файл");
+        perror("Ne udalos otkryt dvoichnyy fayl");
         return 1;
     }
 
@@ -325,17 +325,17 @@ static int task2(void)
         size_t got_symbol = fread(&symbol, sizeof symbol, 1, file);
         if (got_symbol == 0) {
             if (ferror(file)) {
-                perror("Ошибка чтения файла");
+                perror("Oshibka chteniya fayla");
                 goto cleanup;
             }
             break;
         }
         if (fread(&value, sizeof value, 1, file) != 1) {
-            fprintf(stderr, "Файл содержит неполную пару данных.\n");
+            fprintf(stderr, "Fayl soderzhit nepolnuyu paru dannykh.\n");
             goto cleanup;
         }
         if (symbol > 127) {
-            fprintf(stderr, "Файл содержит символ, не входящий в ASCII.\n");
+            fprintf(stderr, "Fayl soderzhit simvol, ne vkhodyashchiy v ASCII.\n");
             goto cleanup;
         }
 
@@ -344,7 +344,7 @@ static int task2(void)
             if (new_capacity < capacity ||
                 new_capacity > SIZE_MAX / sizeof *symbols ||
                 new_capacity > SIZE_MAX / sizeof *values) {
-                fprintf(stderr, "Слишком большой файл.\n");
+                fprintf(stderr, "Slishkom bolshoy fayl.\n");
                 goto cleanup;
             }
             unsigned char *new_symbols = malloc(new_capacity * sizeof *symbols);
@@ -352,7 +352,7 @@ static int task2(void)
             if (new_symbols == NULL || new_values == NULL) {
                 free(new_symbols);
                 free(new_values);
-                fprintf(stderr, "Не удалось выделить память.\n");
+                fprintf(stderr, "Ne udalos vydelit pamyat.\n");
                 goto cleanup;
             }
             if (count > 0) {
@@ -371,14 +371,14 @@ static int task2(void)
     }
 
     if (fclose(file) != 0) {
-        perror("Ошибка закрытия файла");
+        perror("Oshibka zakrytiya fayla");
         file = NULL;
         goto cleanup;
     }
     file = NULL;
 
     if (count == 0) {
-        puts("Файл не содержит данных.");
+        puts("Fayl ne soderzhit dannykh.");
         status = 0;
         goto cleanup;
     }
@@ -446,23 +446,23 @@ static int task3(void)
     int status = 1;
 
     if (frequency == NULL) {
-        fprintf(stderr, "Не удалось выделить память для подсчёта частот.\n");
+        fprintf(stderr, "Ne udalos vydelit pamyat dlya podscheta chastot.\n");
         return 1;
     }
-    if (!read_path("Имя текстового файла: ", input_path) ||
-        !read_path("Имя файла для процентов: ", output_path)) {
+    if (!read_path("Imya tekstovogo fayla: ", input_path) ||
+        !read_path("Imya fayla dlya protsentov: ", output_path)) {
         goto cleanup;
     }
 
     FILE *input = fopen(input_path, "r");
     if (input == NULL) {
-        perror("Не удалось открыть текстовый файл");
+        perror("Ne udalos otkryt tekstovyy fayl");
         goto cleanup;
     }
     int ch;
     while ((ch = fgetc(input)) != EOF) {
         if (frequency[(unsigned char)ch] == UINT64_MAX || total == UINT64_MAX) {
-            fprintf(stderr, "Слишком большой файл для подсчёта частот.\n");
+            fprintf(stderr, "Slishkom bolshoy fayl dlya podscheta chastot.\n");
             fclose(input);
             goto cleanup;
         }
@@ -470,22 +470,22 @@ static int task3(void)
         ++total;
     }
     if (ferror(input)) {
-        perror("Ошибка чтения текстового файла");
+        perror("Oshibka chteniya tekstovogo fayla");
         fclose(input);
         goto cleanup;
     }
     if (fclose(input) != 0) {
-        perror("Ошибка закрытия текстового файла");
+        perror("Oshibka zakrytiya tekstovogo fayla");
         goto cleanup;
     }
     if (total == 0) {
-        fprintf(stderr, "Исходный файл пуст.\n");
+        fprintf(stderr, "Iskhodnyy fayl pust.\n");
         goto cleanup;
     }
 
     FILE *output = fopen(output_path, "w");
     if (output == NULL) {
-        perror("Не удалось создать файл процентов");
+        perror("Ne udalos sozdat fayl protsentov");
         goto cleanup;
     }
 
@@ -506,10 +506,10 @@ static int task3(void)
         }
     }
     if (fclose(output) != 0) {
-        perror("Ошибка записи файла процентов");
+        perror("Oshibka zapisi fayla protsentov");
         goto cleanup;
     }
-    printf("Проценты записаны в файл: %s\n", output_path);
+    printf("Protsenty zapisany v fayl: %s\n", output_path);
     status = 0;
 
 cleanup:
@@ -559,13 +559,13 @@ static int write_reflowed_line(FILE *output, const char *line, size_t length)
             ++position;
         }
         if (position - start > 80) {
-            fprintf(stderr, "Строка содержит слово длиннее 80 символов; "
-                    "невозможно перенести его без разрыва.\n");
+            fprintf(stderr, "Stroka soderzhit slovo dlinnee 80 simvolov; "
+                    "nevozmozhno perenesti ego bez razryva.\n");
             goto cleanup;
         }
         if (!append_word(&words, &word_count, &word_capacity,
                          start, position - start)) {
-            fprintf(stderr, "Не удалось выделить память для слов.\n");
+            fprintf(stderr, "Ne udalos vydelit pamyat dlya slov.\n");
             goto cleanup;
         }
     }
@@ -608,7 +608,7 @@ static int write_reflowed_line(FILE *output, const char *line, size_t length)
     }
 
     if (ferror(output)) {
-        perror("Ошибка записи выходного файла");
+        perror("Oshibka zapisi vykhodnogo fayla");
         goto cleanup;
     }
     result = 1;
@@ -625,23 +625,23 @@ static int task4(void)
     LineBuffer line = {NULL, 0, 0, 0};
     int status = 1;
 
-    if (!read_path("Имя исходного файла: ", input_path) ||
-        !read_path("Имя нового файла: ", output_path)) {
+    if (!read_path("Imya iskhodnogo fayla: ", input_path) ||
+        !read_path("Imya novogo fayla: ", output_path)) {
         goto cleanup;
     }
     if (strcmp(input_path, output_path) == 0) {
-        fprintf(stderr, "Имена исходного и нового файлов должны различаться.\n");
+        fprintf(stderr, "Imena iskhodnogo i novogo faylov dolzhny razlichatsya.\n");
         goto cleanup;
     }
 
     FILE *input = fopen(input_path, "r");
     if (input == NULL) {
-        perror("Не удалось открыть исходный файл");
+        perror("Ne udalos otkryt iskhodnyy fayl");
         goto cleanup;
     }
     FILE *output = fopen(output_path, "w");
     if (output == NULL) {
-        perror("Не удалось создать новый файл");
+        perror("Ne udalos sozdat novyy fayl");
         fclose(input);
         goto cleanup;
     }
@@ -649,7 +649,7 @@ static int task4(void)
     int has_line;
     for (;;) {
         if (!read_line(input, &line, &has_line)) {
-            fprintf(stderr, "Ошибка чтения строки или выделения памяти.\n");
+            fprintf(stderr, "Oshibka chteniya stroki ili vydeleniya pamyati.\n");
             fclose(input);
             fclose(output);
             goto cleanup;
@@ -671,27 +671,27 @@ static int task4(void)
         }
     }
     if (ferror(input)) {
-        perror("Ошибка чтения исходного файла");
+        perror("Oshibka chteniya iskhodnogo fayla");
         fclose(input);
         fclose(output);
         goto cleanup;
     }
     if (ferror(output)) {
-        perror("Ошибка записи нового файла");
+        perror("Oshibka zapisi novogo fayla");
         fclose(input);
         fclose(output);
         goto cleanup;
     }
     if (fclose(input) != 0) {
-        perror("Ошибка закрытия исходного файла");
+        perror("Oshibka zakrytiya iskhodnogo fayla");
         fclose(output);
         goto cleanup;
     }
     if (fclose(output) != 0) {
-        perror("Ошибка закрытия нового файла");
+        perror("Oshibka zakrytiya novogo fayla");
         goto cleanup;
     }
-    printf("Обработанный текст записан в файл: %s\n", output_path);
+    printf("Obrabotannyy tekst zapisan v fayl: %s\n", output_path);
     status = 0;
 
 cleanup:
@@ -711,7 +711,7 @@ static int run_task(long number)
     case 4:
         return task4();
     default:
-        fprintf(stderr, "Задания с номером %ld нет. Допустимо: 1–4.\n", number);
+        fprintf(stderr, "Zadaniya s nomerom %ld net. Dopustimo: 1-4.\n", number);
         return 1;
     }
 }
@@ -722,39 +722,39 @@ int main(int argc, char **argv)
         long task_number;
         if (!parse_long(argv[2], &task_number) ||
             task_number < 1 || task_number > 4) {
-            fprintf(stderr, "Использование: %s -n <номер задания 1–4>\n", argv[0]);
+            fprintf(stderr, "Ispolzovanie: %s -n <nomer zadaniya 1-4>\n", argv[0]);
             return 1;
         }
         return run_task(task_number);
     }
     if (argc != 1) {
-        fprintf(stderr, "Использование: %s [-n <номер задания 1–4>]\n", argv[0]);
+        fprintf(stderr, "Ispolzovanie: %s [-n <nomer zadaniya 1-4>]\n", argv[0]);
         return 1;
     }
 
     for (;;) {
         char input[128];
         long choice;
-        printf("\nЛабораторная работа\n");
-        printf("Студент: %s %s, группа: %s\n",
+        printf("\nLaboratornaya rabota\n");
+        printf("Student: %s %s, gruppa: %s\n",
                STUDENT_SURNAME, STUDENT_NAME, STUDENT_GROUP);
-        puts("1. Решение системы методом Гаусса");
-        puts("2. Гистограмма данных из двоичного файла");
-        puts("3. Частоты символов текстового файла");
-        puts("4. Перенос и выравнивание текста");
-        puts("0. Выход");
-        if (!read_input("Выберите пункт меню: ", input, sizeof input)) {
+        puts("1. Reshenie sistemy metodom Gaussa");
+        puts("2. Gistogramma dannykh iz dvoichnogo fayla");
+        puts("3. Chastoty simvolov tekstovogo fayla");
+        puts("4. Perenos i vyravnivanie teksta");
+        puts("0. Vykhod");
+        if (!read_input("Vyberite punkt menyu: ", input, sizeof input)) {
             return 1;
         }
         if (!parse_long(input, &choice) || choice < 0 || choice > 4) {
-            fprintf(stderr, "Некорректный пункт меню. Введите число от 0 до 4.\n");
+            fprintf(stderr, "Nekorrektnyy punkt menyu. Vvedite chislo ot 0 do 4.\n");
             continue;
         }
         if (choice == 0) {
             break;
         }
         if (run_task(choice) != 0) {
-            puts("Задание завершилось с ошибкой.");
+            puts("Zadanie zavershilos s oshibkoy.");
         }
     }
     return 0;
